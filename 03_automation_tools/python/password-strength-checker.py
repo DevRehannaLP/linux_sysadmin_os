@@ -1,72 +1,73 @@
-# ∞ ☬ DevRehannaLP ☬ | DevSecOps ∞ 20261603 1739
-# Add getpass hides the password as it is entered for security
+#!/usr/bin/env python3
+"""password-strength-checker.py - scores a password against basic rules.
+
+The password is typed hidden and is never stored or printed.
+
+Usage:
+    python3 password-strength-checker.py
+"""
+
 import getpass
 
+MIN_LENGTH = 12
 
-def greet(name):
-    return f"Hello {name}, you're cyberdev environment is running smoothly."
+# Tiny sample list; real tools check against millions of leaked passwords
+COMMON_PASSWORDS = {
+    "password", "password1", "123456", "12345678", "123456789",
+    "qwerty", "qwerty123", "letmein", "welcome", "admin",
+    "iloveyou", "abc123", "monkey", "dragon",
+}
 
 
-def farewell(name):
-    return f"Goodbye {name}, see you next session!"
+def is_common(password):
+    """True for common passwords and simple variations like Password123!"""
+    lowered = password.lower()
+    stripped = lowered.rstrip("0123456789!@#$%^&*")
+    return lowered in COMMON_PASSWORDS or stripped in COMMON_PASSWORDS
 
 
 def check_password_strength():
-    #    password = input("Enter a password to analyze: ") is not changed to:
     password = getpass.getpass("Enter a password to analyze: ")
-
     print("\nAnalyzing password...\n")
 
-    score = 0
+    long_enough = len(password) >= MIN_LENGTH
+    common = is_common(password)
+
+    checks = [
+        (f"At least {MIN_LENGTH} characters", long_enough,
+         f"Use at least {MIN_LENGTH} characters."),
+        ("Uppercase letter", any(c.isupper() for c in password),
+         "Add an uppercase letter."),
+        ("Lowercase letter", any(c.islower() for c in password),
+         "Add a lowercase letter."),
+        ("Number", any(c.isdigit() for c in password),
+         "Add a number."),
+        ("Symbol", any(not c.isalnum() for c in password),
+         "Add a symbol."),
+        ("Not a common password", not common,
+         "Avoid common passwords and simple variations like Password123!"),
+        ("Enough different characters", len(set(password)) >= 5,
+         "Use a wider mix of characters, not repeats."),
+    ]
 
     suggestions = []
+    for label, passed, tip in checks:
+        print(f"{'✅' if passed else '❌'} {label}")
+        if not passed:
+            suggestions.append(tip)
 
-    # Rule 1: length
-    if len(password) < 12:
-        print("❌ Password too short - must be at least 12 characters.")
-        suggestions.append("Use at least 12 characters for your password.")
-    else:
-        print("✅ Length is good.")
-        score += 1
+    score = sum(1 for _, passed, _ in checks if passed)
+    total = len(checks)
 
-    # Rule 2: uppercase
-    if any(c.isupper() for c in password):
-        print("✅ Uppercase letter found.")
-        score += 1
-    else:
-        print("❌ No uppercase letter found.")
-        suggestions.append("Use an uppercase letter.")
+    print("\nFinal Strength Rating:")
+    print(f"Score: {score}/{total}")
 
-    # Rule 3: lowercase
-    if any(c.islower() for c in password):
-        print("✅ Lowercase letter found.")
-        score += 1
-    else:
-        print("❌ No lowercase letter found.")
-        suggestions.append("Use a lowercase letter.")
-
-    # Rule 4: Check for numbers
-    if any(c.isdigit() for c in password):
-        print("✅ Number found.")
-        score += 1
-    else:
-        print("❌ No number found.")
-        suggestions.append("Use a number in your password.")
-
-    # Rule 5: Check for symbols (special characters)
-    if any(not c.isalnum() for c in password):
-        print("✅ Symbol found.")
-        score += 1
-    else:
-        print("❌ No symbol found.")
-        suggestions.append("Use a symbol in your password.")
-
-    print(f"\nFinal Strength Rating:")
-    print(f"Score: {score}/5")
-
-    if score == 5:
+    # Length and common-password failures cap the rating at Weak
+    if not long_enough or common:
+        print("⚠️ Weak")
+    elif score == total:
         print("💪🏾 Strong")
-    elif score >= 3:
+    elif score >= total - 2:
         print("👍🏾 Medium")
     else:
         print("⚠️ Weak")
@@ -79,33 +80,12 @@ def check_password_strength():
 
 def main():
     while True:
-        print("Choose an option")
-        print("1. Greet me")
-        print("2. Say goodbye")
-        print("3. Check password strength")
-        print("4. Exit")
-
-        choice = input("Enter choice (1/2/3/4): ")
-
-        if choice == "1":
-            user_name = input("Enter your name: ")
-            print(greet(user_name))
-
-        elif choice == "2":
-            user_name = input("Adios!: ")
-            print(farewell(user_name))
-
-        elif choice == "3":
-            check_password_strength()
-
-        elif choice == "4":
-            print("Exiting program...Goodbye!")
+        check_password_strength()
+        again = input("\nCheck another? (y/n): ").strip().lower()
+        if again != "y":
+            print("Goodbye!")
             break
-
-        else:
-            print("Invalid choice.")
 
 
 if __name__ == "__main__":
     main()
-# Next session: add hidden password input using getpass
