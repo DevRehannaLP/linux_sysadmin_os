@@ -1,75 +1,78 @@
-# ∞ ☬ DevRehannaLP ☬ | DevSecOps ∞ 20261603 1739
+#!/usr/bin/env python3
+"""log-analyzer.py - scans a log file for CRITICAL, ERROR, and WARNING lines
+and saves a summary report.
+
+Usage:
+    python3 log-analyzer.py [logfile] [report_file]
+
+Defaults: sample_system.log -> log_report.txt
+"""
+
+import os
+import sys
+
+
 def read_log(filename):
-    with open(filename, "r") as f:
-        lines = f.readlines()
-    return lines
-
-
-lines = read_log("sample_system.log")
+    with open(filename, "r", errors="replace") as f:
+        return f.readlines()
 
 
 def analyze_log(lines):
-    errors = []
-    warnings = []
-    criticals = []
+    criticals, errors, warnings = [], [], []
 
     for line in lines:
-        if "CRITICAL" in line:
+        upper = line.upper()
+        if "CRITICAL" in upper:
             criticals.append(line.strip())
-        elif "ERROR" in line:
+        elif "ERROR" in upper:
             errors.append(line.strip())
-        elif "WARNING" in line:
+        elif "WARNING" in upper:
             warnings.append(line.strip())
 
     return criticals, errors, warnings
 
 
-lines = read_log("sample_system.log")
-criticals, errors, warnings = analyze_log(lines)
-
-if len(criticals) > 0:
-    status = "*** DANGER - CRITICAL EVENTS DETECTED***"
-elif len(errors) > 0:
-    status = "!! ATTENTION - Errors found, review needed"
-elif len(warnings) > 0:
-    status = "-- NOTICE - Warnings present, monitor closely"
-else:
-    status = "ALL CLEAR - System looks healthy"
+def get_status(criticals, errors, warnings):
+    if criticals:
+        return "*** DANGER - CRITICAL EVENTS DETECTED ***"
+    if errors:
+        return "!! ATTENTION - Errors found, review needed"
+    if warnings:
+        return "-- NOTICE - Warnings present, monitor closely"
+    return "ALL CLEAR - System looks healthy"
 
 
-def save_report(filename, criticals, errors, warnings, status):
-    with open(filename, "w") as f:
-        f.write("=== LOG ANALYSIS REPORT ===\n")
-        f.write(status + "\n\n")
-        f.write(f"CRITICALS: {len(criticals)}\n")
-        for line in criticals:
-            f.write(f"  {line}\n")
-        f.write(f"\nERRORS: {len(errors)}\n")
-        for line in errors:
-            f.write(f"  {line}\n")
-        f.write(f"\nWARNINGS: {len(warnings)}\n")
-        for line in warnings:
-            f.write(f"  {line}\n")
+def build_report(criticals, errors, warnings, status):
+    report = ["=== LOG ANALYSIS REPORT ===", status, ""]
+    sections = (("CRITICALS", criticals), ("ERRORS", errors), ("WARNINGS", warnings))
+    for label, items in sections:
+        report.append(f"{label}: {len(items)}")
+        report.extend(f"  {line}" for line in items)
+        report.append("")
+    return "\n".join(report)
 
 
-print("=== LOG ANALYSIS REPORT ===")
-print(status)
-print()
+def main():
+    log_file = sys.argv[1] if len(sys.argv) > 1 else "sample_system.log"
+    report_file = sys.argv[2] if len(sys.argv) > 2 else "log_report.txt"
 
-print(f"CRITICALS: {len(criticals)}")
-for line in criticals:
-    print(f" {line}")
+    if not os.path.isfile(log_file):
+        print(f"Error: log file '{log_file}' not found.")
+        sys.exit(1)
 
-print()
-print(f"ERRORS: {len(errors)}")
-for line in errors:
-    print(f" {line}")
+    lines = read_log(log_file)
+    criticals, errors, warnings = analyze_log(lines)
+    status = get_status(criticals, errors, warnings)
+    report = build_report(criticals, errors, warnings, status)
 
-print()
-print(f"WARNINGS: {len(warnings)}")
-for line in warnings:
-    print(f" {line}")
+    print(report)
+    with open(report_file, "w") as f:
+        f.write(report + "\n")
+    print(f"Report saved to {report_file}")
 
-save_report("log_report.txt", criticals, errors, warnings, status)
-print()
-print("Report saved to log_report.txt")
+    # Non-zero exit when critical events exist, so other scripts can react
+    sys.exit(2 if criticals else 0)
+
+
+if __name__ == "__main__":
+    main()
