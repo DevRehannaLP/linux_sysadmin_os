@@ -70,5 +70,5 @@ MOVE: d.sh -> sh/
 
 ## Notes
 
-- Scripts are written and tested on Ubuntu under WSL.
+- Scripts are written and tested on Ubuntu under Kitty Terminal in VMware Pro.
 - Only run `net-scanner.py` on networks you own or have permission to scan.
