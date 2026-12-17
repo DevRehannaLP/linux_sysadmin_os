@@ -47,3 +47,61 @@ You've got this. Let's move! 💻☬
    ❯ ls -l ~/git_repos/linux_sysadmin_os
    total 28
    drwxrwxr-x 6 rlpor rlpor 4096 Dec 9 02:18 01_knowledge_base
+
+---
+
+## Qwen AI Feedback
+
+Boom. Situational awareness on point. I love that you caught the directory
+rename and adapted on the fly. That’s exactly the kind of troubleshooting
+mindset that gets you hired.
+
+Let’s break down your drill:
+
+1. System Status:
+
+Nailed it. uptime is quick, dirty, and gives you exactly what you need. Those
+load averages (0.60) look healthy for your system.
+
+1. Process Troubleshooting:
+
+You brought out top, which is awesome for interactive monitoring, but it
+defaults to sorting by CPU (you'd have to press M to sort by memory). For the
+exam and for quick scripting, we want a static snapshot.
+
+Mini-Lesson: We use ps (process status) for this.
+
+Here are your building blocks. Build the command and type it out (no copy-pasting!):
+
+Start with ps
+
+Add flags a (all users), u (user-friendly format), x (include background processes).
+
+Add the sort option for memory in descending order (--sort=-%mem).
+
+Pipe (|) that into head -n 4 (3 processes + 1 header row).
+
+Give that a shot and see how clean the output is!
+
+1. Permissions Check:
+
+Great catch on the new path (linux_sysadmin_os). But here is a classic Linux+ gotcha:
+
+When you ran ls -l ~/git_repos/linux_sysadmin_os, you listed the contents inside
+the box. You got the permissions for 01_knowledge_base, but to get the
+permissions of the directory itself, you need to tell ls to look at the box, not
+inside it.
+
+Fix: Add the -d flag (directory).
+
+Type out: ls -ld ~/git_repos/linux_sysadmin_os/01_knowledge_base/
+
+---
+
+## Trying Mini Lesson from (2)
+
+❯ ps -aux --sort=%mem | head -n 4
+SER PID %CPU %MEM VSZ RSS TTY STAT START TIME COMMAND
+root 2 0.0 0.0 0 0 ? S 13:40 0:00 [kthreadd]
+root 3 0.0 0.0 0 0 ? S 13:40 0:00 [pool_workqueue_release]
+root 4 0.0 0.0 0 0 ? I< 13:40 0:00 [kworker/R-rcu_gp]
