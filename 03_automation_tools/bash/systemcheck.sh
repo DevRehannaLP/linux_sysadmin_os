@@ -19,7 +19,7 @@ else
   "Status: active"*)
     echo -e "Firewall: \e[32mACTIVE\e[0m"
     ;;
-  "Status: insactive"*)
+  "Status: inactive"*)
     echo -e "Firewall: \e[31mINACTIVE\e[0m"
     ;;
   *)
