@@ -3,8 +3,8 @@
 > A documented workspace tracking my path from Linux system administration
 > toward DevSecOps: study notes, labs, and automation scripts.
 
-**Status:** Preparing for CompTIA Linux+ (XK0-006). Five weeks of study notes
-complete, practice testing underway.
+**Status:** Week 6+ - The Forge. 🔥 (review and reinforcement). Preparing for
+CompTIA Linux+ (XK0-006).
 
 ## 🔧 Featured Work
 
@@ -14,7 +14,7 @@ complete, practice testing underway.
 | [systemcheck.sh](./03_automation_tools/bash/systemcheck.sh)                           | System health check: date, user, uptime, disk usage, and firewall (ufw) status                     |
 | [disk-monitor.sh](./03_automation_tools/bash/disk-monitor.sh)                         | Disk usage monitor: logs disk usage and directory size, and warns above a set threshold            |
 | [memory-monitor.sh](./03_automation_tools/bash/memory-monitor.sh)                     | Memory usage monitor: checks available memory on a loop and warns when it drops below a threshold. |
-| [signature-tool.sh](./bash/signature-tool.sh)                                         | Prints a colored signature banner for terminal sessions                                            |
+| [signature-tool.sh](./03_automation_tools/bash/signature-tool.sh)                     | Prints a colored signature banner for terminal sessions                                            |
 | [web-firewall-monitor.sh](./03_automation_tools/bash/web-firewall-monitor.sh)         | Web and Firewall monitor with error handling                                                       |
 | [log-analyzer.py](./03_automation_tools/python/log-analyzer.py)                       | Parses logs to speed up troubleshooting                                                            |
 | [net-scanner.py](./03_automation_tools/python/net-scanner.py)                         | Shows devices on my network                                                                        |
@@ -33,6 +33,8 @@ complete, practice testing underway.
 ## 🛠️ Environment
 
 - **OS:** Ubuntu on VMware (daily driver)
+- **Terminal Emulator:** Kitty
+- **Shell:** Zsh
 - **Editor:** Neovim (LazyVim, Telescope, lazygit)
 - **Languages:** Bash, Python
 - **Current focus:** Linux+ (XK0-006), system hardening, automation
