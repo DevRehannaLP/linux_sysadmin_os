@@ -11,9 +11,19 @@ echo "Disk Usage: $(df -h ~ | tail -1 | awk '{print $5}') used"
 
 # Firewall check
 if ! command -v ufw >/dev/null 2>&1; then
-  echo -e "Firewall: \e[33mufw not installed\e[0m"
-elif sudo ufw status | grep -q "^Status: active"; then
-  echo -e "Firewall: \e[32mSECURE (Active)\e[0m"
+  echo -e "Firewall: \e[33mNOT INSTALLED\e[0m"
 else
-  echo -e "Firewall: \e[31mWARNING (Inactive)\e[0m"
+  firewall_status=$(sudo ufw status 2>/dev/null)
+
+  case "$firewall_status" in
+  "Status: active"*)
+    echo -e "Firewall: \e[32mACTIVE\e[0m"
+    ;;
+  "Status: insactive"*)
+    echo -e "Firewall: \e[31mINACTIVE\e[0m"
+    ;;
+  *)
+    echo -e "Firewall: \e[33mUNKNOWN (Check failed)\e[0m"
+    ;;
+  esac
 fi
