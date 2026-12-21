@@ -18,6 +18,7 @@ CompTIA Linux+ (XK0-006).
 | [web-firewall-monitor.sh](./03_automation_tools/bash/web-firewall-monitor.sh)         | Web and Firewall monitor with error handling                                                       |
 | [log-analyzer.py](./03_automation_tools/python/log-analyzer.py)                       | Parses logs to speed up troubleshooting                                                            |
 | [net-scanner.py](./03_automation_tools/python/net-scanner.py)                         | Shows devices on my network                                                                        |
+| [security-audit.sh](./03_automation_tools/bash/security-audit.sh)                     | Automated security audit script for Linux hardening                                                |
 | [system-hardening-audit.md](./01_knowledge_base/linux_plus/system-hardening-audit.md) | Write-up of a Linux hardening audit                                                                |
 
 ## 🗂️ Workspace Layout
